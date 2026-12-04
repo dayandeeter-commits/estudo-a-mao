@@ -1,0 +1,5 @@
+# Arquivos temporários do editor
+.eucode/
+
+# Pacotes de arquivos compactados
+*.zip

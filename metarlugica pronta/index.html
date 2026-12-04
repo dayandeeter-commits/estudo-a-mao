@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metalúrgica Digital – IHM v2.4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">🏭</div>
+  <div><div class="brand">METALÚRGICA DIGITAL <small class="mono">IHM v2.4</small><span class="on">● IoT Online</span></div><div class="sub">Planta Industrial • Células Robotizadas &amp; Estamparia</div></div>
+  <div class="sp"></div>
+  <button class="mode act">🔧 Modo Técnico (Tablet)</button><button class="mode">📊 Modo Engenheiro (Gestão)</button>
+  <div class="turn">🕘 Turno 02 • 20:40</div>
+ </div>
+ <nav>
+  <button class="act">▦ 1. Monitoramento &amp; Alertas <span class="bd">4</span></button>
+  <button>⊕ 2. Detalhe do Robô / Ativo</button>
+  <button>▤ 3. Ordem de Serviço (OS) <span class="bd b">1</span></button>
+  <button>⇨ 4. Comunicados &amp; Decisões</button>
+ </nav>
+</header>
+<main>
+ <div class="vision"><div class="vi">🔧</div><div><b>Visão: Técnico de Manutenção (Tablet Chão de Fábrica)</b><p>Controles ampliados para toque (touch-friendly), alertas críticos em destaque e acesso direto à Ordem de Serviço.</p></div><span class="tag">🛡 Dados Restritos da Planta</span></div>
+ <div class="h"><h2>Monitoramento da Linha de Produção</h2><span>Telemetria atualizada via sensores IoT (Simulação Client-Side)</span></div>
+ <div class="alert"><div class="ai">!</div><div class="t"><span class="pill">AÇÃO IMEDIATA NECESSÁRIA</span><span style="font-size:10px;color:#b91c1c">2 equipamento(s) em falha crítica</span><h3>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h3><p>Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p></div><button class="btn ol">⌕ Inspecionar Robô</button><button class="btn r">🔧 Abrir OS Urgente</button></div>
+ <div class="kpis">
+  <div class="kpi"><div class="l">OEE GLOBAL DA PLANTA</div><div class="ic" style="background:#eff6ff;color:#2563eb">◔</div><div class="v mono">78.4%<small>Meta: 85%</small></div><div class="d">Eficiência Global dos Equipamentos no turno</div></div>
+  <div class="kpi"><div class="l">ATIVOS EM OPERAÇÃO (OK)</div><div class="ic" style="background:var(--grnbg);color:var(--grn)">✓</div><div class="v mono">2 <span style="font-size:11px;font-weight:600;color:var(--mut);font-family:inherit">de 6 ativos</span></div><div class="d">Parâmetros nominais de corrente e vibração</div></div>
+  <div class="kpi"><div class="l">ALERTA PREDITIVO (ATENÇÃO)</div><div class="ic" style="background:var(--ambbg);color:var(--amb)">⚠</div><div class="v mono">2 <small style="color:var(--amb);background:var(--ambbg)">Monitorar</small></div><div class="d">Desvio de temperatura ou ciclo próximo a revisão</div></div>
+  <div class="kpi"><div class="l">PARADA / FALHA CRÍTICA</div><div class="ic" style="background:var(--redbg);color:#dc2626">⊗</div><div class="v mono" style="color:#b91c1c">2 <small style="color:#b91c1c;background:var(--redbg)">Crítico</small></div><div class="d">Equipamentos bloqueados aguardando OS</div></div>
+ </div>
+ <div class="filters">
+  <div class="frow">
+   <div class="fg"><label>BUSCAR ATIVO / CÓDIGO IOT</label><input id="q" class="in" placeholder="🔍 Ex: R-01, KUKA, Solda, Prensa..."></div>
+   <div class="fg"><label>SETOR DA PLANTA</label><select id="sec" class="in"><option>Todos os Setores (4)</option><option>Solda Ponto</option><option>Solda MIG</option><option>Estamparia</option><option>Pintura</option></select></div>
+   <button class="btn" id="clr" style="min-width:150px">⚲ Limpar Filtros</button>
+  </div>
+  <div class="chips"><label>ESTADO:</label>
+   <button class="chip act" data-s="">Todos</button>
+   <button class="chip" data-s="O"><span class="dot" style="background:var(--grn)"></span>Ok (Normal)</button>
+   <button class="chip" data-s="A"><span class="dot" style="background:var(--amb)"></span>Atenção</button>
+   <button class="chip" data-s="F"><span class="dot" style="background:#dc2626"></span>Falha Crítica</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+</main>
+<script src="script.js"></script>
+<div id="modalRoot" class="modal-root" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
